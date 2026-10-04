@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WONDERLAST 〜にじんだ情景〜 — 影絵 × 写し絵 ｜ かわさき</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Zen+Kaku+Gothic+New:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/room.css">
+<style>:root{--accent:#C07689;--accent-rgb:192,118,137;--work-delay:2.00s;--cue-delay:2.40s}</style>
+</head>
+<body>
+  <div class="back"><a href="index.html#works">← 目次へ</a></div>
+
+  <!-- 部屋のとびら（背景は静止画） -->
+  <section class="door">
+    <div class="doorstill" aria-hidden="true"><img src="assets/works/thumb/wonderlast-01.jpg" alt=""></div>
+    <span class="cat">Shadow &amp; Light</span>
+    <h1 class="dtag"><span class="ch" style="animation-delay:0.60s">座</span><span class="ch" style="animation-delay:0.67s">れ</span><span class="ch" style="animation-delay:0.75s">ば</span><span class="ch" style="animation-delay:0.82s">、</span><span class="ch" style="animation-delay:0.90s">影</span><span class="ch" style="animation-delay:0.97s">が</span><span class="ch" style="animation-delay:1.05s">立</span><span class="ch" style="animation-delay:1.12s">ち</span><span class="ch" style="animation-delay:1.20s">上</span><span class="ch" style="animation-delay:1.27s">が</span><span class="ch" style="animation-delay:1.35s">る</span><span class="ch" style="animation-delay:1.42s">。</span></h1>
+    <div class="work"><div class="t">WONDERLAST</div><div class="s">〜にじんだ情景〜 ／ 影絵 × 写し絵</div></div>
+    <div class="dcue" aria-hidden="true"></div>
+  </section>
+
+  <!-- 作品 -->
+  <section>
+    <div class="wrap">
+      <p class="eyebrow reveal">作品について</p>
+      <h2 class="reveal">古い椅子に座ると、<br>布の向こうで、情景がにじみだす。</h2>
+      <p class="lead reveal">古い椅子に座ると、布の向こうでメリーゴーランドが回りはじめ、影が立ち上がる。立てば、止まる。実物の影と、投影映像を、ひとつの光で束ねる——修了研究の到達点。</p>
+      <div class="player blank reveal" data-youtube="" data-title="WONDERLAST 展示映像"><div class="veil" aria-hidden="true"></div><button class="play" aria-label="展示映像を再生"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button><span class="badge">展示映像 ／ 準備中</span></div>
+      <div class="hero-img reveal"><img src="assets/works/thumb/wonderlast-01.jpg" alt="灯る額と、メリーゴーランドの影" loading="lazy" style="object-position:50% 46%"></div>
+      <div class="photos">
+        <figure class="im reveal"><div class="ph"><img src="assets/works/thumb/wonderlast-02.jpg" alt="スポットライトの当たる椅子と、「座ってみてください」と映る額" loading="lazy"></div><figcaption>座ってみてください。</figcaption></figure>
+        <figure class="im reveal"><div class="ph"><img src="assets/works/wonderlast-03.png" alt="色づいた額の情景を見つめる鑑賞者" loading="lazy"></div><figcaption>見つめた先で、情景が色づく。</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 展示と評価 -->
+  <section class="alt">
+    <div class="wrap">
+      <p class="eyebrow reveal">展示と評価</p>
+      <div class="tech reveal"><span>インスタレーション</span><span>着座を感知</span><span>実影 × 投影映像</span><span>修了研究</span></div>
+      <div class="badges reveal"><span>多視展 2026</span><span>落合陽一 評「秀」</span></div>
+    </div>
+  </section>
+
+  <!-- 三部作 -->
+  <section class="trilogy">
+    <div class="wrap">
+      <p class="eyebrow reveal">影絵 × 写し絵 ／ 三部作</p>
+      <div class="tl reveal"><a href="room_wonderlast.html" aria-current="page"><span class="t">WONDERLAST</span><span class="s">〜にじんだ情景〜</span></a><a href="room_romancing.html"><span class="t">Romancing Train</span><span class="s">ver.1–3</span></a><a href="room_hoshi.html"><span class="t">星の砂時計</span><span class="s">制作中 ／ 2026年11月完成予定</span></a></div>
+    </div>
+  </section>
+
+  <div class="foot"><a href="index.html#works">← ほかの部屋へ</a></div>
+
+<script>
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.14});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  document.querySelectorAll('.player').forEach(function(p){
+    var btn=p.querySelector('.play'), badge=p.querySelector('.badge');
+    var yt=p.getAttribute('data-youtube'), vm=p.getAttribute('data-vimeo');
+    if(!yt && !vm){ p.classList.add('pending'); }
+    else if(badge){ badge.textContent='\u25b6 \u5c55\u793a\u6620\u50cf'; }
+    btn.addEventListener('click',function(){
+      var yt=p.getAttribute('data-youtube'), vm=p.getAttribute('data-vimeo');
+      if(!yt && !vm) return;
+      var f=document.createElement('iframe');
+      if(yt){
+        f.src='https://www.youtube.com/embed/'+yt+'?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+        f.setAttribute('allow','autoplay; encrypted-media; picture-in-picture');
+      } else {
+        f.src='https://player.vimeo.com/video/'+vm+'?autoplay=1&playsinline=1';
+        f.setAttribute('allow','autoplay; fullscreen; picture-in-picture');
+      }
+      f.setAttribute('allowfullscreen',''); f.title=p.getAttribute('data-title')||'\u5c55\u793a\u6620\u50cf';
+      p.appendChild(f); p.classList.add('playing');
+    });
+  });
+</script>
+</body>
+</html>
