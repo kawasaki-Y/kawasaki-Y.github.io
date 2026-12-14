@@ -1,0 +1,46 @@
+# GitHub Pages への自動公開（https://kawasaki-y.github.io/）
+# main に push されると、公開用のファイル（*.html と assets/）だけを集めて公開する。
+# HANDOFF.md などの作業用ファイルは公開しない。
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    # kawasaki-hp（Vercel用）に push されたときは何もしない
+    if: github.repository == 'kawasaki-Y/kawasaki-Y.github.io'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Collect site files
+        run: |
+          mkdir _site
+          cp *.html _site/
+          cp -R assets _site/
+          rm -f _site/mokuji_white_preview.html
+          touch _site/.nojekyll
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
